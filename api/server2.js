@@ -51,7 +51,7 @@ app.post('/edit2/:id', async (req, res) => {
         {_id: new ObjectId(req.params.id) },
         {
             $set:{
-                name: req.body.nome,
+                nome: req.body.nome,
                 cpf: req.body.cpf,
                 email: req.body.email,
                 telefone: req.body.telefone,
@@ -74,7 +74,7 @@ app.get("/delete2/:id", async (req, res) => {
 async function iniciar(){
     //conectar com o mongodb
     await client.connect()
-    const db = client.db("SafeMídia")
+    const db = client.db("SafeMídia2")
     collection = db.collection("crud")
     console.log("conectou com o nosso banco")
 
